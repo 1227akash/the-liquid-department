@@ -49,6 +49,7 @@ export function HeroExperience({
 }: HeroExperienceProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const videoLayerRef = useRef<HTMLDivElement>(null);
+  const videoElRef = useRef<HTMLVideoElement>(null);
   const scrollRef = useRef(0);
   const mouseRef = useRef({ x: 0, y: 0 });
   const { theme } = useTheme();
@@ -83,10 +84,10 @@ export function HeroExperience({
           setActiveStage((prev) => (prev === nextStage ? prev : nextStage));
 
           if (videoLayerRef.current) {
-            const baseOpacity = 0.22;
-            const scrollBoost = Math.max(0, (progress - 0.55) * 1.5);
+            const baseOpacity = 0.45;
+            const scrollBoost = Math.max(0, (progress - 0.5) * 1.2);
             videoLayerRef.current.style.opacity = String(
-              Math.min(0.88, baseOpacity + scrollBoost)
+              Math.min(0.92, baseOpacity + scrollBoost)
             );
           }
         }
@@ -98,6 +99,16 @@ export function HeroExperience({
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  useEffect(() => {
+    const v = videoElRef.current;
+    if (!v) return;
+    v.muted = true;
+    v.defaultMuted = true;
+    v.play().catch(() => {
+      // Mobile browser may defer autoplay until first interaction
+    });
+  }, [heroVideoUrl]);
 
   const whatsappHref = buildWhatsAppHref(whatsappNumber);
 
@@ -130,20 +141,21 @@ export function HeroExperience({
           {(heroVideoUrl || heroPosterUrl) && (
             <div
               ref={videoLayerRef}
-              style={{ opacity: 0.22 }}
+              style={{ opacity: 0.45 }}
               className="absolute inset-0 pointer-events-none transition-opacity duration-200"
             >
               {heroVideoUrl ? (
                 <video
+                  ref={videoElRef}
+                  src={heroVideoUrl}
                   autoPlay
                   muted
                   loop
                   playsInline
+                  preload="auto"
                   poster={heroPosterUrl || undefined}
                   className="w-full h-full object-cover"
-                >
-                  <source src={heroVideoUrl} />
-                </video>
+                />
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
