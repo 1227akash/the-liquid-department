@@ -190,7 +190,7 @@ const DEFAULT_SITE_SETTINGS: SiteSettings = {
   siteTagline: 'Feel Premium Experience With Our Service.',
   logoUrl: '',
   faviconUrl: '',
-  heroVideoUrl: '/brand/showcase-bar-1.mp4',
+  heroVideoUrl: process.env.VERCEL ? '/brand/showcase-bar-1.mp4' : '/api/brand-video/bar-reel-1',
   heroPosterUrl: '/brand/liquid-dept-poster.jpg',
   whatsappNumber: '+91 7610183632',
   email: 'tanmayroy668@gmail.com',

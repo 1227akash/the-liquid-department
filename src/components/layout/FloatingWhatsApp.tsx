@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Calendar, MessageCircle, Phone, Sparkles, X } from 'lucide-react';
 import { buildWhatsAppHref } from '@/lib/whatsapp';
 import { trackAnalyticsEvent } from '@/components/providers/AnalyticsScripts';
@@ -16,9 +17,13 @@ interface FloatingWhatsAppProps {
  * expands radially into WhatsApp, Direct Call, and Book Event pills.
  */
 export function FloatingWhatsApp({ whatsappNumber }: FloatingWhatsAppProps) {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const href = buildWhatsAppHref(whatsappNumber);
   const cleanTel = whatsappNumber ? whatsappNumber.replace(/\s+/g, '') : '';
+
+  // Avoid overlapping the booking form Continue/Submit buttons on mobile
+  if (pathname === '/book') return null;
 
   return (
     <div className="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-2.5">

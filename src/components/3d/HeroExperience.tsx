@@ -83,8 +83,10 @@ export function HeroExperience({
           setActiveStage((prev) => (prev === nextStage ? prev : nextStage));
 
           if (videoLayerRef.current) {
+            const baseOpacity = 0.22;
+            const scrollBoost = Math.max(0, (progress - 0.55) * 1.5);
             videoLayerRef.current.style.opacity = String(
-              Math.min(1, Math.max(0, (progress - 0.72) * 3.2))
+              Math.min(0.88, baseOpacity + scrollBoost)
             );
           }
         }
@@ -128,7 +130,7 @@ export function HeroExperience({
           {(heroVideoUrl || heroPosterUrl) && (
             <div
               ref={videoLayerRef}
-              style={{ opacity: 0 }}
+              style={{ opacity: 0.22 }}
               className="absolute inset-0 pointer-events-none transition-opacity duration-200"
             >
               {heroVideoUrl ? (
