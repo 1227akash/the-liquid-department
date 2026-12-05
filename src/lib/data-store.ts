@@ -42,8 +42,8 @@ const DEFAULT_SERVICES: Service[] = [
     description:
       'Designed for executive summits, brand launches, gala dinners, and milestone corporate gatherings. The Liquid Department delivers refined service protocols, bespoke signature drinks, and cohesive culinary presentation aligned with your brand identity.',
     icon: 'briefcase',
-    image: '/brand/liquid-dept-poster.jpg',
-    gallery: ['/brand/liquid-dept-poster.jpg', '/brand/crimson-bar-setup.jpg'],
+    image: '',
+    gallery: [],
     features: [
       'Bespoke brand-aligned beverage & menu curation',
       'Uniformed, hospitality-trained service and bar staff',
@@ -67,7 +67,7 @@ const DEFAULT_SERVICES: Service[] = [
       'Elevate private gatherings and residential soirées with a tailored pop-up bar, artisanal mixers, crystal glassware, and discreet white-glove hospitality that lets you host effortlessly in your own space.',
     icon: 'home',
     image: '/brand/crimson-bar-setup.jpg',
-    gallery: ['/brand/crimson-bar-setup.jpg'],
+    gallery: [],
     features: [
       'Compact bespoke mobile bar setup tailored to home spaces',
       'Curated cocktail & mocktail tasting menus',
@@ -138,8 +138,8 @@ const DEFAULT_SERVICES: Service[] = [
     description:
       'Celebrate milestone birthdays, anniversaries, and intimate family achievements with customized hospitality menus, artisanal beverage pairings, and attentive personal service designed around your guest list.',
     icon: 'gift',
-    image: '/brand/crimson-bar-setup.jpg',
-    gallery: ['/brand/crimson-bar-setup.jpg', '/brand/liquid-dept-poster.jpg'],
+    image: '/brand/bachelor-shot-list.jpg',
+    gallery: [],
     features: [
       'Personalized menu & theme styling for milestone occasions',
       'Interactive craft cocktail & zero-proof tasting experiences',
@@ -163,7 +163,7 @@ const DEFAULT_SERVICES: Service[] = [
       'Our signature bar experiences bring editorial elegance to every pour—featuring custom-built obsidian and gold bar facades, house-made infusions, clear carved ice, and precision mixology tailored to discerning guests.',
     icon: 'wine',
     image: '/brand/liquid-dept-poster.jpg',
-    gallery: ['/brand/liquid-dept-poster.jpg', '/brand/crimson-bar-setup.jpg'],
+    gallery: [],
     features: [
       'Architectural luxury bar counters & atmospheric lighting',
       'House-crafted syrups, shrubs, foams, and botanical infusions',
@@ -217,7 +217,7 @@ const DEFAULT_EVENTS: EventItem[] = [
     description:
       'Live bartending choreography, handcrafted infusions, and ambient hospitality curated by The Liquid Department.',
     category: 'bar-experiences',
-    images: ['/brand/liquid-dept-poster.jpg'],
+    images: [],
     videos: ['/api/brand-video/bar-reel-1'],
     location: 'Private Venue',
     date: '',
@@ -236,7 +236,7 @@ const DEFAULT_EVENTS: EventItem[] = [
     description:
       'Bespoke themed bar architecture, custom cocktail menus, and illuminated bottle presentation for private celebrations.',
     category: 'house-parties',
-    images: ['/brand/crimson-bar-setup.jpg'],
+    images: [],
     videos: ['/api/brand-video/bar-reel-2'],
     location: 'Private Celebration',
     date: '',
@@ -354,7 +354,7 @@ const DEFAULT_MEDIA_ASSETS: MediaAsset[] = [
     id: `media-${r.slug}`,
     type: 'video' as const,
     url: `/api/brand-video/${r.slug}`,
-    thumbnail: r.thumb,
+    thumbnail: '',
     alt: r.alt,
     category: r.category,
     tags: ['reel', 'events'],

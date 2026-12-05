@@ -39,8 +39,6 @@ const VIDEO_MAP: Record<string, string> = {
     '/data/user/0/ai.antigem/files/home/.antigem/uploads/cc15549b85514f1f/IMG_4368.MOV',
   'reel-4371':
     '/data/user/0/ai.antigem/files/home/.antigem/uploads/56e2f27b39dd44a6/IMG_4371.MOV',
-  'reel-4324':
-    '/data/user/0/ai.antigem/files/home/.antigem/uploads/29c891787aac423e/IMG_4324.MOV',
   'reel-4323':
     '/data/user/0/ai.antigem/files/home/.antigem/uploads/f1df493b96ce4d7f/IMG_4323.MOV',
   'reel-4370':

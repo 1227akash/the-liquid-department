@@ -119,7 +119,7 @@ export function GallerySection({ media, compact = false }: GallerySectionProps) 
               {item.type === 'video' ? (
                 <div className="relative aspect-[9/14] w-full bg-obsidian">
                   <video
-                    src={item.url}
+                    src={`${item.url}#t=0.5`}
                     poster={item.thumbnail || undefined}
                     muted
                     playsInline
