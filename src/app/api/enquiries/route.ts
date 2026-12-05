@@ -77,11 +77,32 @@ export async function POST(request: Request) {
     });
 
     const settings = await getSiteSettings();
-    const adminRecipient =
+    const adminRecipient = (
       settings.enquiryRecipientEmail ||
       settings.email ||
       process.env.ADMIN_ENQUIRY_EMAIL ||
-      '';
+      'tanmayroy668@gmail.com'
+    ).trim();
+
+    // Admin notification email (sent first so owner always receives enquiry)
+    const adminTpl = buildAdminEnquiryNotificationEmail(enquiry);
+    const adminSend = await sendTransactionalEmail({
+      to: adminRecipient,
+      subject: adminTpl.subject,
+      html: adminTpl.html,
+      replyTo: enquiry.email,
+    });
+    await createEmailLog({
+      toEmail: adminRecipient,
+      replyTo: enquiry.email,
+      subject: adminTpl.subject,
+      template: 'admin-enquiry-notification',
+      referenceNumber: enquiry.referenceNumber,
+      payload: { html: adminTpl.html },
+      status: adminSend.ok ? 'sent' : 'failed',
+      error: adminSend.error,
+      sentAt: adminSend.ok ? new Date().toISOString() : undefined,
+    });
 
     // Customer confirmation email
     const customerTpl = buildCustomerConfirmationEmail(enquiry);
@@ -103,28 +124,6 @@ export async function POST(request: Request) {
       sentAt: customerSend.ok ? new Date().toISOString() : undefined,
     });
 
-    // Admin notification email
-    if (adminRecipient) {
-      const adminTpl = buildAdminEnquiryNotificationEmail(enquiry);
-      const adminSend = await sendTransactionalEmail({
-        to: adminRecipient,
-        subject: adminTpl.subject,
-        html: adminTpl.html,
-        replyTo: enquiry.email,
-      });
-      await createEmailLog({
-        toEmail: adminRecipient,
-        replyTo: enquiry.email,
-        subject: adminTpl.subject,
-        template: 'admin-enquiry-notification',
-        referenceNumber: enquiry.referenceNumber,
-        payload: { html: adminTpl.html },
-        status: adminSend.ok ? 'sent' : 'failed',
-        error: adminSend.error,
-        sentAt: adminSend.ok ? new Date().toISOString() : undefined,
-      });
-    }
-
     return NextResponse.json(
       {
         success: true,
@@ -132,6 +131,8 @@ export async function POST(request: Request) {
           referenceNumber: enquiry.referenceNumber,
           enquiryId: enquiry.id,
           emailSent: customerSend.ok,
+          adminEmailSent: adminSend.ok,
+          ...(adminSend.error ? { adminEmailError: adminSend.error } : {}),
         },
         message:
           'Your event enquiry has been received. Please note that submitting an enquiry does not automatically confirm a booking.',

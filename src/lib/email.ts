@@ -148,7 +148,7 @@ export async function sendTransactionalEmail(params: {
   html: string;
   replyTo?: string;
 }): Promise<{ ok: boolean; error?: string }> {
-  const apiKey = process.env.RESEND_API_KEY;
+  const apiKey = process.env.RESEND_API_KEY?.trim();
   if (!apiKey) {
     return {
       ok: false,
@@ -158,13 +158,15 @@ export async function sendTransactionalEmail(params: {
 
   try {
     const resend = new Resend(apiKey);
-    const from = process.env.RESEND_FROM_EMAIL || 'The Liquid Department <onboarding@resend.dev>';
+    const from =
+      process.env.RESEND_FROM_EMAIL?.trim() ||
+      'The Liquid Department <onboarding@resend.dev>';
     const { error } = await resend.emails.send({
       from,
-      to: params.to,
+      to: params.to.trim(),
       subject: params.subject,
       html: params.html,
-      replyTo: params.replyTo,
+      replyTo: params.replyTo?.trim(),
     });
     if (error) {
       return { ok: false, error: error.message };
