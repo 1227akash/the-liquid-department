@@ -66,7 +66,7 @@ const DEFAULT_SERVICES: Service[] = [
     description:
       'Elevate private gatherings and residential soirées with a tailored pop-up bar, artisanal mixers, crystal glassware, and discreet white-glove hospitality that lets you host effortlessly in your own space.',
     icon: 'home',
-    image: '/brand/crimson-bar-setup.jpg',
+    image: '',
     gallery: [],
     features: [
       'Compact bespoke mobile bar setup tailored to home spaces',
@@ -138,7 +138,7 @@ const DEFAULT_SERVICES: Service[] = [
     description:
       'Celebrate milestone birthdays, anniversaries, and intimate family achievements with customized hospitality menus, artisanal beverage pairings, and attentive personal service designed around your guest list.',
     icon: 'gift',
-    image: '/brand/bachelor-shot-list.jpg',
+    image: '',
     gallery: [],
     features: [
       'Personalized menu & theme styling for milestone occasions',
@@ -162,7 +162,7 @@ const DEFAULT_SERVICES: Service[] = [
     description:
       'Our signature bar experiences bring editorial elegance to every pour—featuring custom-built obsidian and gold bar facades, house-made infusions, clear carved ice, and precision mixology tailored to discerning guests.',
     icon: 'wine',
-    image: '/brand/liquid-dept-poster.jpg',
+    image: '',
     gallery: [],
     features: [
       'Architectural luxury bar counters & atmospheric lighting',
