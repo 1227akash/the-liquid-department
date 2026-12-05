@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { enquiryFormSchema, sanitizeText } from '@/lib/validations';
 import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
 import { verifyTurnstileToken } from '@/lib/turnstile';
-import { generateReferenceNumber } from '@/lib/utils';
+import { generateReferenceNumber, sleep } from '@/lib/utils';
 import { createEmailLog, createEnquiry, getSiteSettings } from '@/lib/data-store';
 import {
   buildAdminEnquiryNotificationEmail,
@@ -103,6 +103,9 @@ export async function POST(request: Request) {
       error: adminSend.error,
       sentAt: adminSend.ok ? new Date().toISOString() : undefined,
     });
+
+    // Pace second email to respect Resend's 2 req/sec rate limit
+    await sleep(600);
 
     // Customer confirmation email
     const customerTpl = buildCustomerConfirmationEmail(enquiry);
