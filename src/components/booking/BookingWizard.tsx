@@ -703,12 +703,12 @@ export function BookingWizard({
         )}
 
         {/* Navigation Buttons */}
-        <div className="mt-8 pt-6 border-t border-white/10 flex items-center justify-between gap-4">
+        <div className="mt-8 pt-6 pb-4 border-t border-white/10 flex items-center justify-between gap-4 relative z-20">
           {step > 1 ? (
             <button
               type="button"
               onClick={() => setStep((s) => Math.max(1, s - 1))}
-              className="btn-secondary"
+              className="btn-secondary touch-manipulation min-h-[48px] px-6 py-3"
             >
               <span className="flex items-center gap-2">
                 <ArrowLeft className="w-4 h-4" /> Previous
@@ -719,13 +719,21 @@ export function BookingWizard({
           )}
 
           {step < 4 ? (
-            <button type="button" onClick={nextStep} className="btn-primary">
+            <button
+              type="button"
+              onClick={nextStep}
+              className="btn-primary touch-manipulation min-h-[48px] px-8 py-3.5"
+            >
               <span className="flex items-center gap-2">
                 Continue <ArrowRight className="w-4 h-4" />
               </span>
             </button>
           ) : (
-            <button type="submit" disabled={submitting} className="btn-primary">
+            <button
+              type="submit"
+              disabled={submitting}
+              className="btn-primary touch-manipulation min-h-[48px] px-8 py-3.5"
+            >
               <span className="flex items-center gap-2">
                 {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
                 {submitting ? 'Submitting Enquiry...' : 'Submit Event Enquiry'}
