@@ -1,4 +1,5 @@
 import fs from 'fs/promises';
+import os from 'os';
 import path from 'path';
 import crypto from 'crypto';
 import { createAdminClient, isSupabaseAdminConfigured } from '@/lib/supabase/admin';
@@ -16,7 +17,11 @@ import type {
   Testimonial,
 } from '@/types';
 
-const LOCAL_DB_PATH = path.join(process.cwd(), '.data', 'local-db.json');
+const LOCAL_DB_PATH = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'tld-local-db.json')
+  : path.join(process.cwd(), '.data', 'local-db.json');
+
+let memoryDbFallback: LocalDbSchema | null = null;
 
 interface LocalDbSchema {
   services: Service[];
@@ -380,10 +385,11 @@ const DEFAULT_LOCAL_DB: LocalDbSchema = {
 };
 
 async function readLocalDb(): Promise<LocalDbSchema> {
+  if (memoryDbFallback) return memoryDbFallback;
   try {
     const raw = await fs.readFile(LOCAL_DB_PATH, 'utf8');
     const parsed = JSON.parse(raw) as Partial<LocalDbSchema>;
-    return {
+    const hydrated: LocalDbSchema = {
       services: parsed.services?.length ? parsed.services : DEFAULT_SERVICES,
       events: parsed.events?.length ? parsed.events : DEFAULT_EVENTS,
       enquiries: parsed.enquiries ?? [],
@@ -408,15 +414,23 @@ async function readLocalDb(): Promise<LocalDbSchema> {
       emailLogs: parsed.emailLogs ?? [],
       activityLogs: parsed.activityLogs ?? [],
     };
+    memoryDbFallback = hydrated;
+    return hydrated;
   } catch {
-    await writeLocalDb(DEFAULT_LOCAL_DB);
-    return structuredClone(DEFAULT_LOCAL_DB);
+    const fresh = structuredClone(DEFAULT_LOCAL_DB);
+    await writeLocalDb(fresh);
+    return fresh;
   }
 }
 
 async function writeLocalDb(db: LocalDbSchema): Promise<void> {
-  await fs.mkdir(path.dirname(LOCAL_DB_PATH), { recursive: true });
-  await fs.writeFile(LOCAL_DB_PATH, JSON.stringify(db, null, 2), 'utf8');
+  memoryDbFallback = db;
+  try {
+    await fs.mkdir(path.dirname(LOCAL_DB_PATH), { recursive: true });
+    await fs.writeFile(LOCAL_DB_PATH, JSON.stringify(db, null, 2), 'utf8');
+  } catch {
+    // On read-only serverless filesystems, keep state in memoryDbFallback without crashing
+  }
 }
 
 function mapServiceRow(r: Record<string, unknown>): Service {
