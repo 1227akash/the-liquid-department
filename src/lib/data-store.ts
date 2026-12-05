@@ -190,7 +190,7 @@ const DEFAULT_SITE_SETTINGS: SiteSettings = {
   siteTagline: 'Feel Premium Experience With Our Service.',
   logoUrl: '',
   faviconUrl: '',
-  heroVideoUrl: '/api/brand-video/bar-reel-1',
+  heroVideoUrl: '/brand/showcase-bar-1.mp4',
   heroPosterUrl: '/brand/liquid-dept-poster.jpg',
   whatsappNumber: '+91 7610183632',
   email: 'tanmayroy668@gmail.com',
@@ -222,8 +222,8 @@ const DEFAULT_EVENTS: EventItem[] = [
     description:
       'Live bartending choreography, handcrafted infusions, and ambient hospitality curated by The Liquid Department.',
     category: 'bar-experiences',
-    images: [],
-    videos: ['/api/brand-video/bar-reel-1'],
+    images: ['/brand/liquid-dept-poster.jpg'],
+    videos: ['/brand/showcase-bar-1.mp4'],
     location: 'Private Venue',
     date: '',
     guestCount: 0,
@@ -241,8 +241,8 @@ const DEFAULT_EVENTS: EventItem[] = [
     description:
       'Bespoke themed bar architecture, custom cocktail menus, and illuminated bottle presentation for private celebrations.',
     category: 'house-parties',
-    images: [],
-    videos: ['/api/brand-video/bar-reel-2'],
+    images: ['/brand/crimson-bar-setup.jpg'],
+    videos: ['/brand/showcase-bar-2.mp4'],
     location: 'Private Celebration',
     date: '',
     guestCount: 0,
@@ -328,7 +328,7 @@ const DEFAULT_MEDIA_ASSETS: MediaAsset[] = [
   {
     id: 'media-reel-1',
     type: 'video',
-    url: '/api/brand-video/bar-reel-1',
+    url: '/brand/showcase-bar-1.mp4',
     thumbnail: '/brand/liquid-dept-poster.jpg',
     alt: 'The Liquid Department — Live Bar & Cocktail Pour Reel',
     category: 'bar-experiences',
@@ -343,7 +343,7 @@ const DEFAULT_MEDIA_ASSETS: MediaAsset[] = [
   {
     id: 'media-reel-2',
     type: 'video',
-    url: '/api/brand-video/bar-reel-2',
+    url: '/brand/showcase-bar-2.mp4',
     thumbnail: '/brand/crimson-bar-setup.jpg',
     alt: 'The Liquid Department — Event Hospitality Showcase Reel',
     category: 'weddings',
@@ -355,21 +355,23 @@ const DEFAULT_MEDIA_ASSETS: MediaAsset[] = [
     createdAt: NOW,
     updatedAt: NOW,
   },
-  ...EXTRA_REELS.map((r, idx) => ({
-    id: `media-${r.slug}`,
-    type: 'video' as const,
-    url: `/api/brand-video/${r.slug}`,
-    thumbnail: '',
-    alt: r.alt,
-    category: r.category,
-    tags: ['reel', 'events'],
-    isFeatured: idx < 4,
-    isInstagramFeatured: Boolean(r.ig),
-    isPublished: true,
-    sortOrder: 6 + idx,
-    createdAt: NOW,
-    updatedAt: NOW,
-  })),
+  ...(process.env.VERCEL
+    ? []
+    : EXTRA_REELS.map((r, idx) => ({
+        id: `media-${r.slug}`,
+        type: 'video' as const,
+        url: `/api/brand-video/${r.slug}`,
+        thumbnail: '',
+        alt: r.alt,
+        category: r.category,
+        tags: ['reel', 'events'],
+        isFeatured: idx < 4,
+        isInstagramFeatured: Boolean(r.ig),
+        isPublished: true,
+        sortOrder: 6 + idx,
+        createdAt: NOW,
+        updatedAt: NOW,
+      }))),
 ];
 
 const DEFAULT_LOCAL_DB: LocalDbSchema = {
